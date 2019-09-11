@@ -73,6 +73,7 @@
 
    8.启动常见问题
     ElasticSearch启动报错，bootstrap checks failed
+
     解决方法如下：
     [1]: max file descriptors [65535] for elasticsearch process is too low, increase to at least [65536]
 
