@@ -144,9 +144,13 @@ UseBiasedLocking来设置开启或关闭偏向锁
 任意线程对object (object 由synchrionized保护)的访问，首先要获得object 的监视器，如果获取失败，线程进入同步队列，线程状态变为blocked 当访问obejct获得锁的线程释放了 
     锁，该释放操作唤醒阻塞在同步队列中的线程，使其重新尝试对象器的获取。
 
+###  synchrionized 结合java object 对象中的wait,notfiy,notfiyAll
+  
+synchrionized 在加锁的时候，被阻塞的线程什么时候被唤醒，取决于获得锁的线程什么时候执行完同步代码块并且释放锁，是怎么控制的，我们需要借助一个信号机制，在java object 对象中提供了 wait notfiy,notfiyAll 用户控制线程的状态。
 
-
-
+1.  wait 表示持有对象锁的线程A准备释放对象锁权限，释放cpu资源并进入等待状态。
+2.  notfiy 表示持有对象锁的线程A准备释放对象锁权限,通过通知jvm 唤醒某个竞争该对象的的线程X,线程A执行synchrionized 同步块代码结束后并释放锁，线程X 直接获取对象锁的权限，其他竞争线程继续等待，即使线程X执行完毕，释放对象锁，其他线程继续等待，直到新的notfiy ,notfiyAll 被调用。
+3  notfiyAll,notfiyAll 和notfiy的区别在于，notfiyAll 会唤醒所有竞争同一个对象的所有线程，当以获得锁的线程A释放锁之后，所有被唤醒的线程都有可能获取对象锁的权限。
 
 
 
